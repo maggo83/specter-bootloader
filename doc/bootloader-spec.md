@@ -372,23 +372,23 @@ Memory map of the internal Flash memory is provided for STM32F469NI microcontrol
    </td>
   </tr>
   <tr>
-   <td>MicroPython internal FS
+   <td>Record store
    </td>
-   <td>2-4
+   <td>2-3
    </td>
    <td>0x08008000
    </td>
-   <td>96k
+   <td>32k
    </td>
   </tr>
   <tr>
    <td>MicroPython firmware
    </td>
-   <td>5-21
+   <td>4-21
    </td>
-   <td>0x08020000
+   <td>0x08010000
    </td>
-   <td>1664k
+   <td>1728k
    </td>
   </tr>
   <tr>

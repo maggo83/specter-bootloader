@@ -27,10 +27,10 @@ MEMORY
   FLASH_STARTUP_VER (r) : ORIGIN = 0x8003fd0,  LENGTH = 48
   /* Key storage */
   FLASH_KEY_STOR(r)     : ORIGIN = 0x08004000,  LENGTH = 16K
-  /* MicroPython file system */
-  FLASH_UPY_FS(r)       : ORIGIN = 0x08008000,  LENGTH = 96K
+  /* Record store of the Main Firmware, preserved by upgrades */
+  FLASH_RECORDS(r)      : ORIGIN = 0x08008000,  LENGTH = 32K
   /* Main Firmware */
-  FLASH_MAIN_FW(rx)     : ORIGIN = 0x08020000,  LENGTH = 1664K
+  FLASH_MAIN_FW(rx)     : ORIGIN = 0x08010000,  LENGTH = 1728K
   /* Bootloader copy 1, stored in the flash memory */
   FLASH_BL1 (rx)        : ORIGIN = 0x081C0000,  LENGTH = _bl_sect_size
   /* Bootloader copy 2, stored in the flash memory */
@@ -53,8 +53,8 @@ _flash_code_start = ORIGIN(FLASH_BL1);
 _main_firmware_start = ORIGIN(FLASH_MAIN_FW);
 /* Size of the Main Firmware */
 _main_firmware_size = LENGTH(FLASH_MAIN_FW);
-/* Size of the Main Firmware's 1-st part: sector 5 */
-_main_firmware_part1_size = 128K;
+/* Size of the Main Firmware's 1-st part: sector 4 */
+_main_firmware_part1_size = 64K;
 /* Start of the Bootloader copy 1, stored in Flash memory */
 _bl_copy1_start = ORIGIN(FLASH_BL1);
 /* Start of the Bootloader copy 2, stored in Flash memory */
